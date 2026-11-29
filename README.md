@@ -14,7 +14,7 @@ Aplicación de escritorio para consultar y administrar servicios de Windows medi
 
 ## Requisitos
 
-- Windows 10 versión 1809 o posterior, de 64 bits.
+- Windows 10 versión 1809 o posterior.
 - [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) para ejecutar la aplicación compilada.
 - SDK de .NET 8 o posterior para compilar. La compilación restaura el paquete NuGet `System.ServiceProcess.ServiceController` 8.0.0.
 - Para modificar servicios, ejecutar como administrador. Sin elevación se puede consultar la lista, sujeto a los permisos del sistema.
@@ -32,7 +32,7 @@ La aplicación compilada se encuentra en `bin\Release\net8.0-windows10.0.17763.0
 
 ## Uso
 
-Escribí parte del nombre o de la descripción en el buscador, o elegí una categoría en el filtro. Seleccioná un servicio para ver sus detalles; hacé clic derecho para acceder a sus acciones y configuración. Por ejemplo, para cambiar el inicio de un servicio, seleccioná **Cambiar tipo de inicio** en el menú contextual y elegí una de las opciones disponibles.
+Escribí parte del nombre o de la descripción en el buscador, o elegí una categoría en el filtro. Seleccioná un servicio para ver sus detalles; hacé clic derecho para acceder a sus acciones y configuración. Por ejemplo, para cambiar el inicio de un servicio, seleccioná **Editar tipo de inicio…** en el menú contextual y elegí una de las opciones disponibles.
 
 La eliminación de un servicio es una operación permanente. Comprobá su función y dependencias antes de modificarlo; la aplicación solicita confirmación antes de eliminarlo.
 
@@ -40,7 +40,7 @@ La eliminación de un servicio es una operación permanente. Comprobá su funci�
 
 La interfaz usa Windows Forms. `Services/ServiceRepository.cs` obtiene información de servicios y del Registro; `Services/ServiceManager.cs` usa `ServiceController` y llamadas Win32 para controlarlos y configurarlos. `Dialogs/` contiene los cuadros de diálogo y `Helpers/` agrupa utilidades de interfaz y privilegios.
 
-El proyecto administra servicios de la máquina local. Las operaciones dependen de los permisos, el estado y las capacidades de cada servicio; algunas pueden fallar o tardar hasta 30 segundos al esperar un cambio de estado. El selector de inicio ofrece Automático, Manual y Deshabilitado. No hay pruebas automatizadas en el repositorio.
+El proyecto administra servicios de la máquina local. Las operaciones dependen de los permisos, el estado y las capacidades de cada servicio; algunas pueden fallar o tardar hasta 30 segundos al esperar un cambio de estado. El selector de inicio ofrece Automático, Manual y Deshabilitado. Los servicios inaccesibles pueden omitirse de la lista y el PID puede no estar disponible o no ser confiable. No hay pruebas automatizadas en el repositorio.
 
 ## Licencia
 
