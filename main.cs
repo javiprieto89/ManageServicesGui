@@ -45,7 +45,7 @@ namespace ManageServicesGui
         /// <summary>Dirección de la ordenación activa.</summary>
         private SortOrder _sortOrder = SortOrder.None;
 
-        // ── Servicios críticos del sistema (nunca eliminar) ───────────────────
+        // ── Servicios críticos del sistema (filtro orientativo) ───────────────────
         // Lista representativa de servicios esenciales de Windows.
         private static readonly HashSet<string> CriticalServices = new(StringComparer.OrdinalIgnoreCase)
         {

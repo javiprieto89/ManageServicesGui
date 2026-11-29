@@ -66,7 +66,7 @@ namespace ManageServicesGui.Dialogs
                 "  Seguros (3ros)  Servicios de aplicaciones de terceros conocidos\r\n" +
                 "                  (Brave, AnyDesk, Adobe, Steam, etc.). Generalmente\r\n" +
                 "                  seguros de eliminar si ya no se usa la aplicación.\r\n" +
-                "  Críticos        Servicios esenciales de Windows. NUNCA eliminar.\r\n" +
+                "  Críticos        Lista orientativa; no bloquea acciones.\r\n" +
                 "  En ejecución    Solo servicios activos.\r\n" +
                 "  Detenidos       Solo servicios inactivos.\r\n\r\n" +
                 "ATAJOS DE TECLADO\r\n" +

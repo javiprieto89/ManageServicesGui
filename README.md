@@ -34,13 +34,13 @@ La aplicación compilada se encuentra en `bin\Release\net8.0-windows10.0.17763.0
 
 Escribí parte del nombre o de la descripción en el buscador, o elegí una categoría en el filtro. Seleccioná un servicio para ver sus detalles; hacé clic derecho para acceder a sus acciones y configuración. Por ejemplo, para cambiar el inicio de un servicio, seleccioná **Editar tipo de inicio…** en el menú contextual y elegí una de las opciones disponibles.
 
-La eliminación de un servicio es una operación permanente. Comprobá su función y dependencias antes de modificarlo; la aplicación solicita confirmación antes de eliminarlo.
+El filtro de servicios críticos usa una lista fija orientativa y no bloquea ninguna acción. La eliminación de un servicio es una operación permanente. Comprobá su función y dependencias antes de modificarlo; la aplicación solicita confirmación antes de eliminarlo.
 
 ## Implementación y límites
 
 La interfaz usa Windows Forms. `Services/ServiceRepository.cs` obtiene información de servicios y del Registro; `Services/ServiceManager.cs` usa `ServiceController` y llamadas Win32 para controlarlos y configurarlos. `Dialogs/` contiene los cuadros de diálogo y `Helpers/` agrupa utilidades de interfaz y privilegios.
 
-El proyecto administra servicios de la máquina local. Las operaciones dependen de los permisos, el estado y las capacidades de cada servicio; algunas pueden fallar o tardar hasta 30 segundos al esperar un cambio de estado. El selector de inicio ofrece Automático, Manual y Deshabilitado. Los servicios inaccesibles pueden omitirse de la lista y el PID puede no estar disponible o no ser confiable. No hay pruebas automatizadas en el repositorio.
+[.NET 8 dejó de recibir soporte el 10 de noviembre de 2026](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core); queda pendiente actualizar la plataforma. El proyecto administra servicios de la máquina local. Las operaciones dependen de los permisos, el estado y las capacidades de cada servicio; algunas pueden fallar o tardar hasta 30 segundos al esperar un cambio de estado. El selector de inicio ofrece Automático, Manual y Deshabilitado. Los servicios inaccesibles pueden omitirse de la lista y el PID puede no estar disponible o no ser confiable. No hay pruebas automatizadas en el repositorio.
 
 ## Licencia
 
