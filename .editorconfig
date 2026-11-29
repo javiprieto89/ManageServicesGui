@@ -1,0 +1,33 @@
+root = true
+
+# ──────────────────────────────────────────────────────────────────────────────
+# ManageServicesGui — .editorconfig
+#
+# Este proyecto apunta exclusivamente a Windows 10+ (net8.0-windows10.0.17763.0).
+# La advertencia CA1416 ("llamada a API dependiente de plataforma") no aplica
+# porque todo el código es Windows-only por diseño.  Se suprime aquí para evitar
+# falsos positivos del analizador Roslyn en el IDE cuando no recarga correctamente
+# el contexto de TargetFramework.
+# ──────────────────────────────────────────────────────────────────────────────
+
+[*.cs]
+
+# ── Formateo general ──────────────────────────────────────────────────────────
+indent_style             = space
+indent_size              = 4
+tab_width                = 4
+end_of_line              = crlf
+charset                  = utf-8-bom
+trim_trailing_whitespace = true
+insert_final_newline     = true
+
+# ── Suprimir CA1416 en todo el proyecto ──────────────────────────────────────
+# Justificación: TargetFramework = net8.0-windows10.0.17763.0 y
+# SupportedOSPlatformVersion = 10.0.17763.0 garantizan que el código sólo
+# se ejecuta en Windows 10 v1809+.  El analizador del IDE puede mostrar CA1416
+# incorrectamente si no tiene en cuenta el TFM completo.
+dotnet_diagnostic.CA1416.severity = none
+
+# ── IDE1100: eliminada al agregar AssemblyVersion en csproj ──────────────────
+# Se suprime igualmente por si el IDE no ha refrescado el proyecto.
+dotnet_diagnostic.IDE1100.severity = none

@@ -1,0 +1,13 @@
+.vs/
+.vscode/
+.claude/
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+*.lnk
+*.log
+.env
+.env.*
+!.env.example

@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- net8.0-windows10.0.17763.0 fija la plataforma mínima en Windows 10 1809,
+         lo que permite usar las APIs de WinForms/Win32 sin CA1416. -->
+    <TargetFramework>net8.0-windows10.0.17763.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Requerido por [LibraryImport] (source generator de P/Invoke) -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!--
+      Declara que este proyecto es exclusivamente para Windows 10+.
+      Elimina los CA1416 ("platform-dependent API") en todo el proyecto
+      porque el analizador ya sabe que el código nunca correrá en Linux/macOS.
+      Windows 10.0.17763 = versión 1809, mínimo recomendado para .NET 8 WinForms.
+    -->
+    <!-- Debe coincidir con la versión embebida en TargetFramework -->
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <!-- Versión del ensamblado — resuelve CA1016 -->
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Version>1.0.0</Version>
+    <!-- Metadatos del ensamblado -->
+    <Product>Administrador de Servicios de Windows</Product>
+    <Description>Herramienta GUI para gestionar servicios de Windows: ver, iniciar, detener, pausar, reiniciar, eliminar y configurar.</Description>
+    <!-- Ícono de la aplicación (PE icon + barra de tareas) -->
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- El .ico se copia a la carpeta de salida para que el código pueda cargarlo en runtime -->
+    <Content Include="Resources\app.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>
